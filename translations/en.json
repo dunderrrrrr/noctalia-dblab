@@ -1,0 +1,25 @@
+{
+  "title": "noctalia-dblab",
+  "tooltip": {
+    "active": "dblab tunnel is up\n{cmd}",
+    "inactive": "dblab tunnel is down"
+  },
+  "settings": {
+    "match_pattern": {
+      "label": "Process match pattern",
+      "description": "Passed to `pgrep -f`; the widget is active while any process command line matches it."
+    },
+    "label": {
+      "label": "Label",
+      "description": "Text shown next to the icon."
+    },
+    "hide_when_inactive": {
+      "label": "Hide when inactive",
+      "description": "Hide the widget entirely while the tunnel is down (otherwise it's shown dimmed)."
+    },
+    "poll_seconds": {
+      "label": "Check interval (seconds)",
+      "description": "How often to check whether the tunnel process is running."
+    }
+  }
+}

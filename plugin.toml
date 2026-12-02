@@ -1,0 +1,48 @@
+# dblab tunnel indicator: a bar widget that polls for the dblab SSH tunnel
+# process (pgrep -f on a configurable pattern) and shows a green "dblab"
+# capsule while it's running. Hidden (or dimmed) when the tunnel is down.
+
+id = "dunderrrrrr/noctalia-dblab"
+name = "noctalia-dblab"
+version = "1.0.0"
+plugin_api = 24
+author = "dunderrrrrr"
+license = "MIT"
+dependencies = []
+tags = ["ssh", "tunnel", "database"]
+icon = "database"
+description = "Shows a green dblab indicator in the bar while the dblab SSH tunnel is running."
+
+[[widget]]
+id = "bar"
+entry = "bar.luau"
+
+  [[widget.setting]]
+  key = "match_pattern"
+  type = "string"
+  label_key = "settings.match_pattern.label"
+  description_key = "settings.match_pattern.description"
+  default = '^\S*ssh .*dblab\.personalkollen\.se'
+
+  [[widget.setting]]
+  key = "label"
+  type = "string"
+  label_key = "settings.label.label"
+  description_key = "settings.label.description"
+  default = "dblab"
+
+  [[widget.setting]]
+  key = "hide_when_inactive"
+  type = "bool"
+  label_key = "settings.hide_when_inactive.label"
+  description_key = "settings.hide_when_inactive.description"
+  default = true
+
+  [[widget.setting]]
+  key = "poll_seconds"
+  type = "int"
+  label_key = "settings.poll_seconds.label"
+  description_key = "settings.poll_seconds.description"
+  default = 5
+  min = 1
+  max = 60
